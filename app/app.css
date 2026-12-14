@@ -346,6 +346,12 @@ dialog.wide { width: min(680px, 94vw); }
 .ed-days .on input { position: static; opacity: 1; width: 16px; height: 16px; accent-color: var(--accent); }
 .ed-days label.on:has(input:checked) { background: none; color: inherit; }
 dialog h4 { margin: 16px 0 2px; font-size: 14px; }
+dialog .switch-row { margin-top: 10px; padding-top: 10px; }
+dialog h4 + .switch-row { border-top: 0; padding-top: 4px; margin-top: 4px; }
+.set-list { margin-top: 10px; border-top: 1px solid var(--hair); }
+.set-row { display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.set-row > span:first-child { color: var(--ink-2); }
+.set-row b { font-weight: 600; overflow-wrap: anywhere; }
 dialog .actions { margin-top: 16px; }
 
 /* ----- summary ----- */

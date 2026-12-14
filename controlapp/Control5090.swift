@@ -27,7 +27,19 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         window.makeKeyAndOrderFront(nil)
         NSApp.mainMenu = menu()
         NSApp.activate(ignoringOtherApps: true)
+        wantSettings = CommandLine.arguments.contains("--settings")
+        // The menu bar app asks for the settings page this way when this window is already open.
+        DistributedNotificationCenter.default().addObserver(self, selector: #selector(showSettings), name: NSNotification.Name("com.aihub.control.settings"), object: nil)
         load()
+    }
+
+    var wantSettings = false
+
+    /// Opens the page's own Settings. Nothing is passed in: the page is only asked to show it.
+    @objc func showSettings() {
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+        web.evaluateJavaScript("location.hash = ''; location.hash = '#settings';", completionHandler: nil)
     }
 
     @objc func load() { web.load(URLRequest(url: home, cachePolicy: .reloadIgnoringLocalCacheData)) }
@@ -54,6 +66,7 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         if webView.url?.host == "127.0.0.1" { NSLog("5090 Control: page loaded") }
+        if wantSettings, webView.url?.host == "127.0.0.1" { wantSettings = false; showSettings() }
     }
 
     // The service is not answering (it is still starting, or was restarted): say so and try again.
@@ -79,7 +92,8 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         func item(_ title: String, _ action: Selector?, _ key: String, target: AnyObject? = nil) -> NSMenuItem {
             let i = NSMenuItem(title: title, action: action, keyEquivalent: key); i.target = target; return i
         }
-        add("5090 Control", [item("Hide 5090 Control", #selector(NSApplication.hide(_:)), "h"), .separator(),
+        add("5090 Control", [item("Settings…", #selector(showSettings), ",", target: self), .separator(),
+                             item("Hide 5090 Control", #selector(NSApplication.hide(_:)), "h"), .separator(),
                              item("Quit 5090 Control", #selector(NSApplication.terminate(_:)), "q")])
         add("Edit", [item("Cut", #selector(NSText.cut(_:)), "x"), item("Copy", #selector(NSText.copy(_:)), "c"),
                      item("Paste", #selector(NSText.paste(_:)), "v"), item("Select All", #selector(NSText.selectAll(_:)), "a")])

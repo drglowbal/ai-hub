@@ -377,7 +377,58 @@ function renderDemoBar(d) {
     ...['working', 'hot', 'guard', 'gaming', 'quiet', 'idle', 'asleep'].map((x) => h('a', { href: `?scene=${x}`, 'aria-current': String(x === d.demo), text: x })));
 }
 
+// ---------- settings: every switch in one place ----------
+function settingsDialog() {
+  const dlg = $('dlg');
+  const go = (id) => { dlg.close('cancel'); const el = $(id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const draw = () => {
+    const d = S.st;
+    if (!d) return;
+    const g = d.card.guard, set = d.settings;
+    const save = (name, value) => { M.staticSig = ''; act({ action: 'setting', name, value }, 'Saving').then(() => setTimeout(() => { if (dlg.open && dlg.dataset.kind === 'settings') draw(); }, 700)); };
+    const sw = (name, on, title, hint) => h('label', { class: 'switch-row' },
+      h('input', { type: 'checkbox', checked: on, onchange: (e) => save(name, e.target.checked) }),
+      h('span', {}, h('strong', { text: title }), h('span', { class: 'hint', text: hint })));
+    const slider = h('input', { type: 'range', min: g.min, max: g.max, step: 1, value: g.temp, 'aria-label': 'Heat guard temperature', disabled: !g.on });
+    const shown = h('b', { text: `${g.temp} °C` });
+    slider.addEventListener('input', () => { shown.textContent = `${slider.value} °C`; });
+    slider.addEventListener('change', () => save('heat_guard_temp', Number(slider.value)));
+    const row = (k, v, btn) => h('div', { class: 'set-row' }, h('span', { text: k }), h('b', { text: v }), btn || h('span'));
+    const link = (text, fn) => h('button', { type: 'button', class: 'quiet', text, onclick: fn });
+    const md = d.modes, onLines = md.schedule.filter((w) => w.on).length;
+    dlg.replaceChildren(h('form', { method: 'dialog' },
+      h('h3', { text: 'Settings' }),
+      h('h4', { text: 'Protect the card' }),
+      sw('heat_guard', g.on, 'Heat guard', `Pauses projects at ${g.temp} °C and lets them carry on at ${g.resume} °C.`),
+      h('div', { class: 'slider' }, h('span', { text: `${g.min} °C` }), slider, shown),
+      sw('notify_alerts', !!set.notify_alerts, 'Tell me when something needs attention', 'A notification on this Mac when the GPU is hot, slows itself down, or a drive on the PC is nearly full.'),
+      h('div', { class: 'set-list' },
+        row('Power limit', d.cap_watts ? `${d.cap_watts} W` : 'none kept', link('Change', () => go('zones')))),
+      h('h4', { text: 'Sharing the GPU' }),
+      sw('auto_yield', !!set.auto_yield, 'Step aside for games and video tools', 'When a program at the PC starts using the GPU, projects wait, and carry on by themselves when it stops.'),
+      h('div', { class: 'set-list' },
+        row('Modes', `${md.modes.map((m) => m.icon).join(' ')}  ${md.modes.length} made`, link('Change', () => { dlg.close('cancel'); setTimeout(modesDialog, 50); })),
+        row('By the clock', onLines ? `${onLines} of ${md.schedule.length} switched on` : 'nothing starts by itself', link('Change', () => go('modes'))),
+        row('Who goes first', `${d.programs.length} programs`, link('Show', () => go('order')))),
+      h('h4', { text: 'This setup' }),
+      h('div', { class: 'set-list' },
+        row('GPU machine', `${d.machine.name} (${d.machine.os === 'linux' ? 'Linux' : 'Windows'})`, link('Connect another', () => go('connect'))),
+        row('Graphics card', d.card.board || d.card.name || 'not read yet'),
+        row('Security', M.security && M.security.at ? `checked ${when(M.security.at)}` : 'not checked yet', link('Check', () => { go('security'); runSecurity(); }))),
+      h('p', { class: 'hint', style: { marginTop: '12px' }, text: 'The menu bar app, this app and the background parts are installed together by install.sh in the ai-hub folder, and removed together by uninstall.sh. Addresses and ports are in config.json.' }),
+      h('div', { class: 'actions' }, h('button', { class: 'btn primary', text: 'Done', value: 'cancel' }))));
+  };
+  dlg.className = 'wide';
+  dlg.dataset.kind = 'settings';
+  dlg.onclose = () => { dlg.className = ''; dlg.dataset.kind = ''; if (location.hash === '#settings') history.replaceState(null, '', location.pathname + location.search); };
+  draw();
+  if (!dlg.open) dlg.showModal();
+}
+window.openSettings = settingsDialog;
+
 function startMore() {
+  window.addEventListener('hashchange', () => { if (location.hash === '#settings') settingsDialog(); });
+  if (location.hash === '#settings') { const wait = setInterval(() => { if (S.st) { clearInterval(wait); settingsDialog(); } }, 200); }
   pressedGroup($('period'), PERIODS, () => M.period, (v) => { M.period = v; loadSummary(); });
   $('modes-edit').addEventListener('click', modesDialog);
   $('security-run').addEventListener('click', runSecurity);

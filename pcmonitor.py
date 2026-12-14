@@ -796,6 +796,7 @@ def run():
                 last_sync = now()
 
             st["updated"] = now()
+            st["zones"] = gpudata.zones(card_limits(st))  # for the menu bar's small meters
             write_json(STATE_FILE, st)
 
             key = (datetime.now().date(), os.path.getmtime(TEMPS_FILE) if os.path.exists(TEMPS_FILE) else 0)

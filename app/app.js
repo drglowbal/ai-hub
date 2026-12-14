@@ -213,6 +213,7 @@ function renderControls(force) {
     item('Shut down the PC', shutdownDialog),
     h('div', { class: 'note', text: 'Freeing the memory takes the AI models off the GPU. They load again when the next question comes.' }),
   ]));
+  kids.push(h('button', { class: 'btn', text: 'Settings', onclick: () => settingsDialog() }));
   box.replaceChildren(...kids);
 }
 
