@@ -1,0 +1,13 @@
+{
+  "pc_ip": "192.168.1.50",
+  "pc_mac": "AA:BB:CC:DD:EE:FF",
+  "broadcast": "192.168.1.255",
+  "ssh_host": "gpu-pc",
+  "default_model": "qwen3:32b",
+  "cap_watts": 0,
+  "webui_name": "Home AI",
+  "webui_port": 8080,
+  "app_port": 5090,
+  "stop_hooks": [],
+  "resume_hooks": []
+}

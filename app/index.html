@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="hub-token" content="__TOKEN__">
+<title>5090 Control</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap viz-root">
+
+  <div id="demo-bar" class="demo-bar" hidden></div>
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="where" id="where">Reading the PC</p>
+      <h1 id="headline">One moment</h1>
+      <p class="sub" id="subline"></p>
+      <div class="controls" id="controls"></div>
+    </div>
+    <figure class="card-stage" id="card-stage"></figure>
+  </header>
+
+  <section class="strip" id="tiles" aria-label="GPU readings"></section>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="using-h">
+      <h2 id="using-h">Using the GPU now</h2>
+      <div id="using"></div>
+    </section>
+    <section class="panel" aria-labelledby="order-h">
+      <h2 id="order-h">Who goes first</h2>
+      <p class="hint">Live questions are always answered first. Projects follow in this order. Projects on the same step take turns.</p>
+      <div id="order"></div>
+      <label class="switch-row">
+        <input type="checkbox" id="auto-yield">
+        <span><strong>Step aside for games and video tools</strong>
+        <span class="hint">When a program at the PC starts using the GPU, projects wait, and carry on by themselves when it stops.</span></span>
+      </label>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="zones-h">
+      <div class="panel-head">
+        <h2 id="zones-h">Safe zones</h2>
+        <span class="hint" id="zones-card"></span>
+      </div>
+      <div id="zones"></div>
+    </section>
+    <section class="panel" aria-labelledby="modes-h">
+      <div class="panel-head">
+        <h2 id="modes-h">Modes and schedule</h2>
+        <button class="quiet" id="modes-edit">Change</button>
+      </div>
+      <div id="modes"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="summary-h">
+    <div class="panel-head">
+      <h2 id="summary-h">Summary</h2>
+      <div class="range" id="period" role="group" aria-label="Which time"></div>
+    </div>
+    <div id="summary"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="usage-h">
+    <div class="panel-head">
+      <h2 id="usage-h">GPU time by program, last 14 days</h2>
+      <button class="quiet" id="usage-table-btn" aria-pressed="false">Show as table</button>
+    </div>
+    <div id="usage"></div>
+  </section>
+
+  <div class="cols cols-wide">
+    <section class="panel" aria-labelledby="history-h">
+      <div class="panel-head">
+        <h2 id="history-h">GPU history</h2>
+        <div class="range" id="range" role="group" aria-label="Time range"></div>
+        <button class="quiet" id="history-table-btn" aria-pressed="false">Show as table</button>
+      </div>
+      <div id="history"></div>
+    </section>
+    <section class="panel" aria-labelledby="log-h">
+      <div class="panel-head">
+        <h2 id="log-h">What happened</h2>
+      </div>
+      <div class="chips" id="log-filter" role="group" aria-label="Show"></div>
+      <div id="log" class="log" tabindex="0"></div>
+    </section>
+  </div>
+
+  <div class="cols cols-even">
+    <section class="panel" aria-labelledby="security-h">
+      <div class="panel-head">
+        <h2 id="security-h">Security check</h2>
+        <button class="btn" id="security-run">Check now</button>
+      </div>
+      <p class="hint">Looks at the firewall and the open doors on this Mac and on the GPU machine. It only reads. Where something should be closed, it gives you the command to run yourself.</p>
+      <div id="security"></div>
+    </section>
+    <section class="panel" aria-labelledby="connect-h">
+      <div class="panel-head">
+        <h2 id="connect-h">Connect a GPU machine</h2>
+      </div>
+      <div id="connect"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="health-h">
+    <h2 id="health-h">Health</h2>
+    <div id="health" class="health"></div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<div id="tip" class="tip" role="status" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script src="/app.js"></script>
+<script src="/card.js"></script>
+<script src="/more.js"></script>
+</body>
+</html>

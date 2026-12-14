@@ -1,0 +1,368 @@
+{
+ "about": "Reference figures for GeForce RTX desktop cards, used by gpudata.py when the card itself does not report a value. Every card line is from NVIDIA's own product page (source). The figures describe NVIDIA's reference design; a partner card can differ, which is why the card's own report always comes first. max_temp_c is NVIDIA's 'Maximum GPU Temperature': the point where the card starts to slow itself down.",
+ "checked": "2026-12-14",
+ "name_note": "Names are the product names the NVIDIA driver reports. Cards sold with two memory sizes under one name are told apart by vram_gb.",
+ "cards": [
+  {
+   "name": "NVIDIA GeForce RTX 5090",
+   "vram_gb": 32,
+   "tgp_w": 575,
+   "max_temp_c": 90,
+   "psu_w": 1000,
+   "connector": "12V-2x6",
+   "connector_text": "4x PCIe 8-pin cables (adapter in box) OR 1x 600 W PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5090 D v2",
+   "vram_gb": 24,
+   "tgp_w": 575,
+   "max_temp_c": 90,
+   "psu_w": 1000,
+   "connector": "12V-2x6",
+   "connector_text": "4 x PCIe 8-pin adapter cables (adapter included) or 1 PCIe Gen 5 power cable rated 600 W or greater (translated from the Chinese page text)",
+   "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d-v2/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5080",
+   "vram_gb": 16,
+   "tgp_w": 360,
+   "max_temp_c": 88,
+   "psu_w": 850,
+   "connector": "12V-2x6",
+   "connector_text": "3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Ti",
+   "vram_gb": 16,
+   "tgp_w": 300,
+   "max_temp_c": 88,
+   "psu_w": 750,
+   "connector": "12V-2x6",
+   "connector_text": "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070",
+   "vram_gb": 12,
+   "tgp_w": 250,
+   "max_temp_c": 85,
+   "psu_w": 650,
+   "connector": "12V-2x6",
+   "connector_text": "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5060 Ti",
+   "vram_gb": 16,
+   "tgp_w": 180,
+   "max_temp_c": 87,
+   "psu_w": 600,
+   "connector": "12V-2x6",
+   "connector_text": "1x PCIe 8-pin cables OR 300 W or greater PCIe Gen 5 cable (adapter in box)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5060 Ti",
+   "vram_gb": 8,
+   "tgp_w": 180,
+   "max_temp_c": 87,
+   "psu_w": 600,
+   "connector": "12V-2x6",
+   "connector_text": "1x PCIe 8-pin cables OR 300 W or greater PCIe Gen 5 cable (adapter in box)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5060",
+   "vram_gb": 8,
+   "tgp_w": 145,
+   "max_temp_c": 89,
+   "psu_w": 550,
+   "connector": "12V-2x6",
+   "connector_text": "1x PCIe 8-pin cables OR 300 W or greater PCIe Gen 5 cable (adapter in box)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5050",
+   "vram_gb": 8,
+   "tgp_w": 130,
+   "max_temp_c": 87,
+   "psu_w": 550,
+   "connector": "12V-2x6",
+   "connector_text": "1x PCIe 8-pin cables OR 300 W or greater PCIe Gen 5 cable (adapter in box)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5050/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4090",
+   "vram_gb": 24,
+   "tgp_w": 450,
+   "max_temp_c": 90,
+   "psu_w": 850,
+   "connector": "12V-2x6",
+   "connector_text": "3x PCIe 8-pin cables (adapter in box) OR 450 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4080 SUPER",
+   "vram_gb": 16,
+   "tgp_w": 320,
+   "max_temp_c": 90,
+   "psu_w": 750,
+   "connector": "12V-2x6",
+   "connector_text": "3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4080",
+   "vram_gb": 16,
+   "tgp_w": 320,
+   "max_temp_c": 90,
+   "psu_w": 750,
+   "connector": "12V-2x6",
+   "connector_text": "3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+   "vram_gb": 16,
+   "tgp_w": 285,
+   "max_temp_c": 90,
+   "psu_w": 700,
+   "connector": "12V-2x6",
+   "connector_text": "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4070 Ti",
+   "vram_gb": 12,
+   "tgp_w": 285,
+   "max_temp_c": 90,
+   "psu_w": 700,
+   "connector": "12V-2x6",
+   "connector_text": "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4070 SUPER",
+   "vram_gb": 12,
+   "tgp_w": 220,
+   "max_temp_c": 90,
+   "psu_w": 650,
+   "connector": "12V-2x6",
+   "connector_text": "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable. Certain manufacturer models may use 1x PCIe 8-pin cable.",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4070",
+   "vram_gb": 12,
+   "tgp_w": 200,
+   "max_temp_c": 90,
+   "psu_w": 650,
+   "connector": "12V-2x6",
+   "connector_text": "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable. Certain manufacturer models may use 1x PCIe 8-pin cable.",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4060 Ti",
+   "vram_gb": 16,
+   "tgp_w": 165,
+   "max_temp_c": 90,
+   "psu_w": 550,
+   "connector": "12V-2x6",
+   "connector_text": "1x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable. Certain manufacturer models may use 1x PCIe 8-pin cable.",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4060 Ti",
+   "vram_gb": 8,
+   "tgp_w": 160,
+   "max_temp_c": 90,
+   "psu_w": 550,
+   "connector": "12V-2x6",
+   "connector_text": "1x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable. Certain manufacturer models may use 1x PCIe 8-pin cable.",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4060",
+   "vram_gb": 8,
+   "tgp_w": 115,
+   "max_temp_c": 90,
+   "psu_w": 550,
+   "connector": "12V-2x6",
+   "connector_text": "1x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable. Certain manufacturer models may use 1x PCIe 6-pin cable or 1x PCIe 8-pin cable.",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3090 Ti",
+   "vram_gb": 24,
+   "tgp_w": 450,
+   "max_temp_c": 92,
+   "psu_w": 850,
+   "connector": "12V-2x6",
+   "connector_text": "3x PCIe 8-pin cables (adapter in box) OR 450W or greater PCIe Gen 5 cable",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3090",
+   "vram_gb": 24,
+   "tgp_w": 350,
+   "max_temp_c": 93,
+   "psu_w": 750,
+   "connector": "NVIDIA 12-pin",
+   "connector_text": "2x PCIe 8-pin (adapter to 1x 12-pin included)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3080 Ti",
+   "vram_gb": 12,
+   "tgp_w": 350,
+   "max_temp_c": 93,
+   "psu_w": 750,
+   "connector": "NVIDIA 12-pin",
+   "connector_text": "2x PCIe 8-pin (adapter to 1x 12-pin included)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3080",
+   "vram_gb": 12,
+   "tgp_w": 350,
+   "max_temp_c": 93,
+   "psu_w": 750,
+   "connector": "NVIDIA 12-pin",
+   "connector_text": "2x PCIe 8-pin (adapter to 1x 12-pin included)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3080",
+   "vram_gb": 10,
+   "tgp_w": 320,
+   "max_temp_c": 93,
+   "psu_w": 750,
+   "connector": "NVIDIA 12-pin",
+   "connector_text": "2x PCIe 8-pin (adapter to 1x 12-pin included)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3070 Ti",
+   "vram_gb": 8,
+   "tgp_w": 290,
+   "max_temp_c": 93,
+   "psu_w": 750,
+   "connector": "NVIDIA 12-pin",
+   "connector_text": "2x PCIe 8-pin (adapter to 1x 12-pin included)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3070-3070ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3070",
+   "vram_gb": 8,
+   "tgp_w": 220,
+   "max_temp_c": 93,
+   "psu_w": 650,
+   "connector": "NVIDIA 12-pin",
+   "connector_text": "1x PCIe 8-pin (adapter to 1x 12-pin included)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3070-3070ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3060 Ti",
+   "vram_gb": 8,
+   "tgp_w": 200,
+   "max_temp_c": 93,
+   "psu_w": 600,
+   "connector": "NVIDIA 12-pin",
+   "connector_text": "1x PCIe 8-pin (adapter to 1x 12-pin included)",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3060",
+   "vram_gb": 12,
+   "tgp_w": 170,
+   "max_temp_c": 93,
+   "psu_w": 550,
+   "connector": "PCIe 8-pin",
+   "connector_text": "1x PCIe 8-pin",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3050",
+   "vram_gb": 8,
+   "tgp_w": 130,
+   "max_temp_c": 93,
+   "psu_w": 550,
+   "connector": "PCIe 8-pin",
+   "connector_text": "1x PCIe 8-pin",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3050",
+   "vram_gb": 6,
+   "tgp_w": 70,
+   "max_temp_c": 93,
+   "psu_w": 300,
+   "connector": null,
+   "connector_text": null,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/"
+  }
+ ],
+ "boards": [
+  {
+   "sub_device_id": "0x416E1458",
+   "name": "GIGABYTE AORUS GeForce RTX 5090 MASTER 32G",
+   "psu_w": 1000,
+   "size_mm": [
+    360,
+    150,
+    75
+   ],
+   "fans": 3,
+   "fans_stop_when_cool": true,
+   "dual_bios": [
+    "Performance",
+    "Silent"
+   ],
+   "note": "Subsystem id as reported by one owner's card. GIGABYTE publishes no power draw or temperature limit for this board; NVIDIA's figures for the RTX 5090 apply.",
+   "source": "https://www.gigabyte.com/Graphics-Card/GV-N5090AORUS-M-32GD"
+  }
+ ],
+ "makers": {
+  "1458": "GIGABYTE",
+  "1043": "ASUS",
+  "1462": "MSI",
+  "10de": "NVIDIA",
+  "19da": "ZOTAC",
+  "3842": "EVGA",
+  "196e": "PNY",
+  "1569": "Palit",
+  "10b0": "Gainward",
+  "1b4c": "GALAX",
+  "7377": "Colorful",
+  "1849": "ASRock",
+  "1771": "Inno3D",
+  "1028": "Dell",
+  "103c": "HP",
+  "17aa": "Lenovo"
+ },
+ "makers_source": "https://pci-ids.ucw.cz/ (PCI vendor ids, list of 2026-12-14)",
+ "connectors": {
+  "12V-2x6": {
+   "watts": 600,
+   "amps_per_pin": 9.2,
+   "note": "Also covers the older 12VHPWR, which has the same 600 W maximum. The cable and power supply tell the card how much they can deliver (600, 450, 300 or 150 W).",
+   "source": "https://edc.intel.com/content/www/us/en/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/atx-version-3-0-multi-rail-desktop-platform-power-supply-design-guide/2.1a/pci-express-pcie-add-in-card-connectors-recommended/"
+  }
+ },
+ "guidance": [
+  {
+   "text": "In its 2022 statement on melted RTX 4090 connectors NVIDIA said it knew of about 50 cases and that the common factor was a connector not fully plugged in. It advises plugging the power adapter into the card first, firmly and evenly, before installing the card in the PC.",
+   "source": "https://nvidia.custhelp.com/app/answers/detail/a_id/5413"
+  },
+  {
+   "text": "NVIDIA says its GPUs are designed to run reliably up to their maximum specified temperature, which differs per GPU and is listed on the product page. When a GPU reaches that temperature the driver throttles performance to bring it down, and if the temperature keeps rising the system shuts down to prevent damage.",
+   "source": "https://nvidia.custhelp.com/app/answers/detail/a_id/2752"
+  },
+  {
+   "text": "A separate NVIDIA support article says graphics card temperatures typically range from 40 C to 90 C and that high-end cards can run hot under heavy load. NVIDIA gives no narrower 'recommended' range; the per-model maximum in the cards list is the only official limit.",
+   "source": "https://nvidia.custhelp.com/app/answers/detail/a_id/2343"
+  }
+ ]
+}

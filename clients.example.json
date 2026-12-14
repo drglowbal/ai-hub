@@ -1,0 +1,7 @@
+{
+ "clients": {
+  "Open WebUI": {"rank": 0, "match": ["open-webui"], "what": "Chats in the home web app"},
+  "Claude/Codex": {"rank": 0, "match": [], "what": "Questions handed over by Claude, Codex and other paid AI tools"},
+  "My batch job": {"rank": 5, "match": ["/my-batch-project"], "what": "Example: any program started from ~/my-batch-project"}
+ }
+}

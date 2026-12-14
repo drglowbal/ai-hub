@@ -1,0 +1,26 @@
+# Personal settings and runtime data: never commit
+config.json
+state/
+logs/
+open-webui-data/
+*.bak*
+
+# Personal docs and one-off scripts for this household's machines
+GUIDE.md
+SECURITY-AUDIT.md
+PC-CLAUDE-NOTE.md
+pc-hardening.ps1
+
+# Build output
+menubar/*.app/
+controlapp/*.app/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Names and priority order of this household's AI programs
+clients.json
+clients.json.lock
+
+# The privacy check's own list of your private words (tools/check_public.py)
+private_words.txt
